@@ -1,3 +1,25 @@
+# [8.0.0] / 2026-11-30
+
+### Added
+* Support for Ruby 3.4 and 4.0
+* Declare `logger` and `rexml` as runtime dependencies
+
+### Fixed
+* Run the RuboCop CI task without `bundle install --without`, which Bundler 4 removed
+* Fix a JUnit report spec that failed outside UTC, and specs that failed with rspec-its 2 or Ruby 4.0
+
+### Changed
+* Require Ruby 3.3.14 or newer
+* Update development dependencies
+
+### Removed
+* Remove the unused `tomlrb` dependency
+* Remove CocoaPods from the development dependencies, as it requires a vulnerable `activesupport`. Install it separately to run the iOS feature tests
+
+### Security
+* Require `rubyzip` 3.4.0 or newer to fix a path traversal vulnerability (CVE-2026-85396)
+* Require patched versions of `bundler`, `rexml`, `nokogiri`, `addressable` and `rack`
+
 # [7.2.1] / 2024-05-08
 
 # [7.2.0] / 2024-05-07
@@ -1064,3 +1086,4 @@ Bugfixes:
 [7.1.0]: https://github.com/pivotal/LicenseFinder/compare/v7.0.1...v7.1.0
 [7.2.0]: https://github.com/pivotal/LicenseFinder/compare/v7.1.0...v7.2.0
 [7.2.1]: https://github.com/pivotal/LicenseFinder/compare/v7.2.0...v7.2.1
+[8.0.0]: https://github.com/FistOfTheNorthStar/licence_finder_vork/compare/00b04cb9...v8.0.0

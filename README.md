@@ -2,19 +2,14 @@
 
 [![Code Climate](https://codeclimate.com/github/pivotal/LicenseFinder.png)](https://codeclimate.com/github/pivotal/LicenseFinder)
 
-Build status
-* Ruby 2.7.8 [![Ruby 2.7.8 build status](https://norsk.cf-app.com/api/v1/teams/main/pipelines/LicenseFinder/jobs/ruby-2.7.8/badge)](https://norsk.cf-app.com/teams/main/pipelines/LicenseFinder)
-* Ruby 3.1.4 [![Ruby 3.1.4 build status](https://norsk.cf-app.com/api/v1/teams/main/pipelines/LicenseFinder/jobs/ruby-3.1.4/badge)](https://norsk.cf-app.com/teams/main/pipelines/LicenseFinder)
-* Ruby 3.2.3 [![Ruby 3.2.3 build status](https://norsk.cf-app.com/api/v1/teams/main/pipelines/LicenseFinder/jobs/ruby-3.2.3/badge)](https://norsk.cf-app.com/teams/main/pipelines/LicenseFinder)
-* Ruby 3.3.0 [![Ruby 3.3.0 build status](https://norsk.cf-app.com/api/v1/teams/main/pipelines/LicenseFinder/jobs/ruby-3.3.0/badge)](https://norsk.cf-app.com/teams/main/pipelines/LicenseFinder)
-
+Supports Ruby 3.3.14 and newer.
 
 LicenseFinder works with your package managers to find dependencies,
 detect the licenses of the packages in them, compare those licenses
 against a user-defined list of permitted licenses,
 and give you an actionable exception report.
 
-* code: https://github.com/pivotal/LicenseFinder
+* code: https://github.com/FistOfTheNorthStar/licence_finder_vork (fork of https://github.com/pivotal/LicenseFinder)
 * ci: https://norsk.cf-app.com/teams/main/pipelines/LicenseFinder
 * docker: [licensefinder/license_finder](https://hub.docker.com/r/licensefinder/license_finder/)
   * the docker image contains all the package managers needed to run `license_finder`
@@ -61,13 +56,13 @@ adding the following to your `.pre-commit-config.yaml`:
 
 ```yaml
 repos:
-  - repo: https://github.com/pivotal/LicenseFinder
-    rev: v7.1.0 # You probably want the latest tag.
+  - repo: https://github.com/FistOfTheNorthStar/licence_finder_vork
+    rev: v8.0.0 # You probably want the latest tag.
     hooks:
       - id: license-finder
 ```
 
-Running License Finder directly requires Ruby 2.6.0 or greater. If you have an
+Running License Finder directly requires Ruby 3.3.14 or greater. If you have an
 older version of Ruby installed, you can update via Homebrew:
 
 ```sh
@@ -541,7 +536,7 @@ licenseConfigurations := Set("compile", "provided")
 
 ## Requirements
 
-`license_finder` requires ruby >= 2.6.0.
+`license_finder` requires ruby >= 3.3.14.
 
 
 ## Upgrading

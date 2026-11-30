@@ -3,7 +3,7 @@
 version = File.read(File.expand_path('VERSION', __dir__)).strip
 
 Gem::Specification.new do |s|
-  s.required_ruby_version = '>= 2.6.0'
+  s.required_ruby_version = '>= 3.3.14'
   s.name        = 'license_finder'
   s.version     = version
 
@@ -31,7 +31,7 @@ Gem::Specification.new do |s|
   ]
 
   s.email       = ['labs-commoncode@pivotal.io']
-  s.homepage    = 'https://github.com/pivotal/LicenseFinder'
+  s.homepage    = 'https://github.com/FistOfTheNorthStar/licence_finder_vork'
   s.summary     = "Audit the OSS licenses of your application's dependencies."
 
   s.description = <<-DESCRIPTION
@@ -43,32 +43,29 @@ Gem::Specification.new do |s|
 
   s.license = 'MIT'
 
-  s.add_dependency 'bundler'
+  s.add_dependency 'bundler', '>= 2.2.33'
   s.add_dependency 'csv', '~> 3.2'
-  s.add_dependency 'rubyzip', '>=1', '<3'
+  s.add_dependency 'logger', '~> 1.6'
+  s.add_dependency 'rexml', '~> 3.4', '>= 3.4.2'
+  s.add_dependency 'rubyzip', '~> 3.4'
   s.add_dependency 'thor', '~> 1.2'
-  s.add_dependency 'tomlrb', '>= 1.3', '< 2.1'
   s.add_dependency 'with_env', '1.1.0'
   s.add_dependency 'xml-simple', '~> 1.1.9'
 
-  s.add_development_dependency 'addressable', '2.8.6'
-  s.add_development_dependency 'capybara', '~> 3.39.2'
-  s.add_development_dependency 'cocoapods', '>= 1.0.0' if RUBY_PLATFORM.match?(/darwin/)
-  s.add_development_dependency 'e2mmap', '~> 0.1.0'
-  s.add_development_dependency 'fakefs', '~> 2.5.0'
-  s.add_development_dependency 'matrix', '~> 0.4.2'
-  s.add_development_dependency 'mime-types', '3.5.2'
-  s.add_development_dependency 'pry', '~> 0.14.1'
-  s.add_development_dependency 'rake', '~> 13.1.0'
-  s.add_development_dependency 'rspec', '~> 3'
-  s.add_development_dependency 'rspec-its', '~> 1.3.0'
-  s.add_development_dependency 'rubocop', '~> 1.60.2'
-  s.add_development_dependency 'rubocop-performance', '~> 1.20.2'
-  s.add_development_dependency 'webmock', '~> 3.14'
+  s.add_development_dependency 'capybara', '~> 3.40'
+  s.add_development_dependency 'fakefs', '~> 3.2'
+  s.add_development_dependency 'nokogiri', '~> 1.19', '>= 1.19.5'
+  s.add_development_dependency 'pry', '>= 0.15', '< 1'
+  s.add_development_dependency 'rake', '~> 13.2'
+  s.add_development_dependency 'rspec', '~> 3.13'
+  s.add_development_dependency 'rspec-its', '~> 2.0'
+  s.add_development_dependency 'rubocop', '~> 1.90'
+  s.add_development_dependency 'rubocop-performance', '~> 1.26'
+  s.add_development_dependency 'webmock', '>= 3.26', '< 5'
 
-  s.add_development_dependency 'nokogiri', '~>1.10'
-  s.add_development_dependency 'rack', '~> 3.0.0'
-  s.add_development_dependency 'rack-test', '> 0.7', '~> 2.1.0'
+  # Transitive development dependencies, listed only to rule out versions with known vulnerabilities
+  s.add_development_dependency 'addressable', '~> 2.9', '>= 2.9.1'
+  s.add_development_dependency 'rack', '~> 3.2', '>= 3.2.8'
 
   s.files         = `git ls-files`.split("\n").reject { |f| f.start_with?('spec', 'features') }
   s.executables   = `git ls-files -- bin/*`.split("\n").map { |f| File.basename(f) }
