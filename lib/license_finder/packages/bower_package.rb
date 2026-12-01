@@ -1,8 +1,18 @@
 # frozen_string_literal: true
 
+require 'json'
 require 'open-uri'
+require 'openssl'
+require 'socket'
+require 'timeout'
+
 module LicenseFinder
   class BowerPackage < Package
+    LOOKUP_ERRORS = [
+      OpenURI::HTTPError, SocketError, SystemCallError, Timeout::Error,
+      EOFError, OpenSSL::SSL::SSLError, JSON::ParserError
+    ].freeze
+
     def initialize(bower_module, options = {})
       spec = bower_module.fetch('pkgMeta', {})
 
@@ -36,6 +46,9 @@ module LicenseFinder
     def package_url
       meta = JSON.parse(URI.open("https://registry.bower.io/packages/#{CGI.escape(name)}").read)
       meta['url']
+    rescue *LOOKUP_ERRORS
+      # The URL is optional, so a failed lookup shouldn't stop the report
+      nil
     end
   end
 end

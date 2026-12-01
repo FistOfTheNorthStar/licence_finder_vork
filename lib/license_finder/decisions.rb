@@ -274,6 +274,8 @@ module LicenseFinder
       return auth unless token_env
 
       token = ENV[token_env[1]]
+      raise "Can't inherit decisions: the environment variable '#{token_env[1]}' used for authorization is not set" if token.nil?
+
       auth.sub(token_env[0], token)
     end
 

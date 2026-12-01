@@ -1,20 +1,24 @@
-# [8.0.0] / 2026-11-30
+# [8.0.0] / 2026-12-01
 
 ### Added
 * Support for Ruby 3.4 and 4.0
 * Declare `logger` and `rexml` as runtime dependencies
 
 ### Fixed
+* Fix `--prepare` for Bundler projects with Bundler 4, which removed `bundle install --path` and `--without`
+* Create the JUnit report even if looking up a Bower package's URL fails
+* Name the missing environment variable if the token for an inherited decisions file isn't set
 * Run the RuboCop CI task without `bundle install --without`, which Bundler 4 removed
 * Fix a JUnit report spec that failed outside UTC, and specs that failed with rspec-its 2 or Ruby 4.0
 
 ### Changed
 * Require Ruby 3.3.14 or newer
 * Update development dependencies
+* Use this fork's repository in the CI pipelines, and set the Docker repository with `license-finder-docker-repository`
 
 ### Removed
 * Remove the unused `tomlrb` dependency
-* Remove CocoaPods from the development dependencies, as it requires a vulnerable `activesupport`. Install it separately to run the iOS feature tests
+* Remove CocoaPods from the development dependencies, as it requires a vulnerable `activesupport`. Install it separately to run `rake features` on macOS. `rake spec` doesn't need it
 
 ### Security
 * Require `rubyzip` 3.4.0 or newer to fix a path traversal vulnerability (CVE-2026-85396)

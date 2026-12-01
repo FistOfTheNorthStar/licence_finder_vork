@@ -7,7 +7,8 @@ git clone lf-git lf-git-changed
 CHANGELOG_FILE="CHANGELOG.md"
 VERSION_FILE="VERSION"
 
-COMMIT_URL="https://github.com/pivotal/LicenseFinder/commit/"
+REPO_URL="https://github.com/FistOfTheNorthStar/licence_finder_vork"
+COMMIT_URL="$REPO_URL/commit/"
 
 TAGS=( "Added" "ADDED" "Fixed" "FIXED" "Changed" "CHANGED" "Deprecated" "DEPRECATED" "Removed" "REMOVED" "Security" "SECURITY" )
 CONTRIBUTORS=( "Shane Lattanzio" "Li Tai" "Vikram Yadav" "Mark Fiorvanti" "Serafima Ostrovskaya" "Yoon Jean Kim"  "Tony Wong" "Parv Mital" )
@@ -46,11 +47,16 @@ for ((i = 0; i < ${#CONTRIBUTORS[@]}; i++)); do
     LOG=$(echo "$LOG" | sed -e "s/-* ${CONTRIBUTORS[$i]}//g")
 done
 
-# Prepend new version information at the top of the file
-echo -e "$LOG\n$(cat $CHANGELOG_FILE)" > $CHANGELOG_FILE
+# Keep an entry that was already written by hand
+if ! grep -qF "# [$VERSION]" "$CHANGELOG_FILE"; then
+    # Prepend new version information at the top of the file
+    echo -e "$LOG\n$(cat $CHANGELOG_FILE)" > $CHANGELOG_FILE
+fi
 
-# Append version hyperlink to the end of the file
-echo -e "[$VERSION]: https://github.com/pivotal/LicenseFinder/compare/$OLD...$VERSION_TAG" >> $CHANGELOG_FILE
+if ! grep -qF "[$VERSION]: " "$CHANGELOG_FILE"; then
+    # Append version hyperlink to the end of the file
+    echo -e "[$VERSION]: $REPO_URL/compare/$OLD...$VERSION_TAG" >> $CHANGELOG_FILE
+fi
 
 # Update version file in git
 echo $VERSION > $VERSION_FILE
@@ -61,7 +67,7 @@ git config --global user.name $GIT_USERNAME
 git add $CHANGELOG_FILE
 git add $VERSION_FILE
 
-git commit -m "Update changelog for version: $VERSION"
+git diff --cached --quiet || git commit -m "Update changelog for version: $VERSION"
 
 echo "New version: $VERSION"
 echo "Current version: $OLD"

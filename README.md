@@ -1,7 +1,5 @@
 # License Finder
 
-[![Code Climate](https://codeclimate.com/github/pivotal/LicenseFinder.png)](https://codeclimate.com/github/pivotal/LicenseFinder)
-
 Supports Ruby 3.3.14 and newer.
 
 LicenseFinder works with your package managers to find dependencies,
@@ -10,8 +8,7 @@ against a user-defined list of permitted licenses,
 and give you an actionable exception report.
 
 * code: https://github.com/FistOfTheNorthStar/licence_finder_vork (fork of https://github.com/pivotal/LicenseFinder)
-* ci: https://norsk.cf-app.com/teams/main/pipelines/LicenseFinder
-* docker: [licensefinder/license_finder](https://hub.docker.com/r/licensefinder/license_finder/)
+* docker: build the image from this repository (see [Docker](#docker))
   * the docker image contains all the package managers needed to run `license_finder`
 * support:
   * The primary form of communication for support is through github issues. The google groups are not actively
@@ -79,14 +76,20 @@ The easiest way to use `license_finder` directly is to install it as a command
 line tool, like brew, awk, gem or bundler:
 
 ```sh
-$ gem install license_finder
+$ git clone --branch v8.0.0 https://github.com/FistOfTheNorthStar/licence_finder_vork.git
+$ cd licence_finder_vork
+$ gem build license_finder.gemspec
+$ gem install ./license_finder-8.0.0.gem
 ```
+
+This fork isn't published to RubyGems. `gem install license_finder` installs
+the upstream gem, which doesn't include this fork's security fixes.
 
 Though it's less preferable, if you are using bundler in a Ruby
 project, you can add `license_finder` to your Gemfile:
 
 ```ruby
-gem 'license_finder', :group => :development
+gem 'license_finder', git: 'https://github.com/FistOfTheNorthStar/licence_finder_vork.git', tag: 'v8.0.0', group: :development
 ```
 
 This approach helps you remember to install `license_finder`, but can
@@ -138,6 +141,14 @@ command.
 
 ### Docker
 
+This fork doesn't publish a Docker image, and the `licensefinder/license_finder`
+image on Docker Hub contains the upstream version. Build the image from this
+repository first. `dlf` will then use your local image:
+
+```sh
+$ docker build . -t licensefinder/license_finder
+```
+
 If you have docker installed, try using the included `dlf` script (potentially
 symlinked to be in your path via `ln -s LicenseFinder/dlf /usr/local/bin` or
 whatever method you prefer). This will run any commands passed to it inside a
@@ -163,9 +174,9 @@ passed to it from that directory. If your command has `&&`, ensure you quote the
 If it does not, ensure the command is not quoted.
 
 Note that the docker image will run the gem which is installed within it.
-So the docker image tagged `7.0.0` will run *License Finder Version 7.0.0*
+If you update this repository, build the image again to use the new version.
 
-See the [contributing guide](https://github.com/pivotal/LicenseFinder/blob/master/CONTRIBUTING.md) for information on development. 
+See the [contributing guide](CONTRIBUTING.md) for information on development.
 
 ### Activation
 
@@ -326,7 +337,7 @@ explicitly declare a license, yarn indicates that it has inferred the license ba
 on some keywords in other files by appending an asterisk to the license name. If you
 see a * at the end of the license name, this is intended.
 
-See [CONTRIBUTING.md](https://github.com/pivotal/LicenseFinder/blob/master/CONTRIBUTING.md#adding-reports)
+See [CONTRIBUTING.md](CONTRIBUTING.md#adding-reports)
 for advice about adding and customizing reports.
 
 
@@ -584,7 +595,7 @@ And save a `LICENSE` file which contains your license text in your repo.
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/pivotal/LicenseFinder/blob/master/CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 
 ## License

@@ -446,6 +446,14 @@ module LicenseFinder
         expect(decisions).to be_permitted(License.find_by_name('MIT'))
       end
 
+      it 'names the env variable if the token for a private remote decision file is not set' do
+        allow(ENV).to receive(:[])
+        allow(ENV).to receive(:[]).with('TOKEN_ENV').and_return(nil)
+
+        expect { subject.inherit_from({ 'url' => 'https://example.com/config/inherit.yml', 'authorization' => 'Bearer $TOKEN_ENV' }) }
+          .to raise_error(/'TOKEN_ENV'.*is not set/)
+      end
+
       context 'when decision file contains whitelist' do
         let(:yml) { YAML.dump([[:whitelist, 'MIT']]) }
         it 'raises an error' do
