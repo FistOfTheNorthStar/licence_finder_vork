@@ -16,7 +16,7 @@ resources:
 - name: lf-git
   type: git
   source:
-    uri: git@github.com:pivotal/LicenseFinder.git
+    uri: git@github.com:FistOfTheNorthStar/licence_finder_vork.git
     private_key: ((github-cf-osl-bot-private-key))
     branch: master
     ignore_paths: [VERSION, CHANGELOG.md]
@@ -33,7 +33,7 @@ resources:
   type: docker-image
   source:
     tag: edge
-    repository: licensefinder/license_finder
+    repository: ((license-finder-docker-repository))
     email: ((license-finder-docker-email))
     username: ((license-finder-docker-username))
     password: ((license-finder-docker-password))
@@ -41,7 +41,7 @@ resources:
 - name: dockerhub
   type: docker-image
   source:
-    repository: licensefinder/license_finder
+    repository: ((license-finder-docker-repository))
     email: ((license-finder-docker-email))
     username: ((license-finder-docker-username))
     password: ((license-finder-docker-password))
@@ -50,8 +50,8 @@ resources:
   type: github-release
   check_every: 24h
   source:
-    owner: pivotal
-    repository: LicenseFinder
+    owner: FistOfTheNorthStar
+    repository: licence_finder_vork
     access_token: ((github-api-root-token))
 
 <% if setup_slack %>
@@ -95,7 +95,7 @@ jobs:
     params:
       channel: '<%= slack_channel %>'
       icon_emoji: ':crying_cat_face:'
-      text: '<%= "License Finder build failed. Build: https://norsk.cf-app.com/teams/main/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME" %>'
+      text: '<%= "License Finder build failed. Build: $ATC_EXTERNAL_URL/teams/$BUILD_TEAM_NAME/pipelines/$BUILD_PIPELINE_NAME/jobs/$BUILD_JOB_NAME/builds/$BUILD_NAME" %>'
 <% end %>
 <% end %>
 

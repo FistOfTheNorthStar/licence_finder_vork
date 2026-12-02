@@ -33,15 +33,26 @@ RSpec::Core::RakeTask.new(:features) do |t|
   t.rspec_opts = opts
 end
 
-desc 'Check for non-Ruby development dependencies.'
-task :check_dependencies do
+def check_package_managers(except: [])
   require './lib/license_finder'
   satisfied = true
   LicenseFinder::Scanner::PACKAGE_MANAGERS.each do |package_manager|
+    next if except.include?(package_manager.name)
+
     satisfied = false unless package_manager.new(project_path: Pathname.new('')).installed?(LicenseFinder::Logger.new(LicenseFinder::Logger::MODE_INFO))
   end
   $stdout.flush
   exit 1 unless satisfied
+end
+
+desc 'Check for non-Ruby development dependencies.'
+task :check_dependencies do
+  check_package_managers
+end
+
+desc 'Check for non-Ruby development dependencies, except CocoaPods, which only the iOS feature tests need.'
+task :check_spec_dependencies do
+  check_package_managers(except: ['LicenseFinder::CocoaPods'])
 end
 
 desc 'Configure LF and LF PR pipeline'
@@ -54,7 +65,7 @@ task :update_pipeline, [:slack_url, :slack_channel] do |_, args|
     puts 'Warning: You should provide slack channel and url to receive slack notifications on build failures'
   end
 
-  ruby_versions = %w[3.3.0 3.2.3 3.1.4 2.7.8]
+  ruby_versions = %w[4.0.9 3.4.13 3.3.14]
 
   params = []
   params << "ruby_versions=#{ruby_versions.join(',')}"
@@ -71,7 +82,7 @@ task :update_pipeline, [:slack_url, :slack_channel] do |_, args|
 end
 
 task default: %i[spec features]
-task spec: :check_dependencies
+task spec: :check_spec_dependencies
 task features: :check_dependencies
 task 'spec:focus': :check_dependencies
 task 'features:focus': :check_dependencies

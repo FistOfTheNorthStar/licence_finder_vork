@@ -37,7 +37,7 @@ module LicenseFinder
 
     describe '#license_names_from_spec' do
       context 'with a simple MIT license' do
-        its('licenses.first.pretty_name') { should == 'MIT' }
+        its('licenses.first.name') { should == 'MIT' }
       end
 
       describe 'with nothing from conda search --info' do

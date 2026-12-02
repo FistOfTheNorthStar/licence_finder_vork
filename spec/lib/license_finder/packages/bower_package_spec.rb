@@ -13,5 +13,26 @@ module LicenseFinder
     end
 
     its(:package_url) { should == 'https://github.com/owner/package' }
+
+    context 'when the registry lookup fails' do
+      let(:registry) { stub_request(:get, 'https://registry.bower.io/packages/a+package') }
+
+      it 'has no package url if the package is not found' do
+        registry.to_return(status: 404)
+        expect(subject.package_url).to be_nil
+      end
+
+      it 'has no package url if the response is not JSON' do
+        registry.to_return(status: 200, body: '<html>')
+        expect(subject.package_url).to be_nil
+      end
+
+      [SocketError, Errno::ECONNREFUSED, Net::OpenTimeout, OpenSSL::SSL::SSLError].each do |error|
+        it "has no package url after #{error}" do
+          registry.to_raise(error)
+          expect(subject.package_url).to be_nil
+        end
+      end
+    end
   end
 end

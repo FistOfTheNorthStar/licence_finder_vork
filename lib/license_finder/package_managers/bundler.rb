@@ -2,6 +2,7 @@
 
 require 'bundler'
 require 'securerandom'
+require 'shellwords'
 
 module LicenseFinder
   class Bundler < PackageManager
@@ -25,12 +26,15 @@ module LicenseFinder
     end
 
     def prepare_command
-      ignored_groups_argument = !ignored_groups.empty? ? "--without #{ignored_groups.to_a.join(' ')}" : ''
-
       gem_path = "lf-bundler-gems-#{SecureRandom.uuid}"
       logger.info self.class, "Running bundle install for #{Dir.pwd} with path #{gem_path}", color: :blue
 
-      "bundle install #{ignored_groups_argument} --path #{gem_path}".strip
+      # Bundler 4 removed `bundle install --path` and `--without`. Like those flags did, this saves
+      # the settings in .bundle/config, which is also where #gem_details looks for the path.
+      commands = ["bundle config set --local path #{gem_path}"]
+      commands << "bundle config set --local without #{Shellwords.escape(ignored_groups.to_a.join(':'))}" unless ignored_groups.empty?
+      commands << 'bundle install'
+      commands.join(' && ')
     end
 
     def possible_package_paths

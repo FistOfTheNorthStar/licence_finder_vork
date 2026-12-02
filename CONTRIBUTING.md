@@ -2,7 +2,7 @@
 
 ## TL;DR
 
-* Fork the project from https://github.com/pivotal/LicenseFinder
+* Fork the project from https://github.com/FistOfTheNorthStar/licence_finder_vork
 * Create a feature branch.
 * Make your feature addition or bug fix. Please make sure there is appropriate test coverage.
 * Rebase on top of master.
@@ -10,7 +10,7 @@
 
 ## Running Tests
 
-You can use the [LicenseFinder docker image](https://hub.docker.com/r/licensefinder/license_finder/) to run the tests by using the `dlf` script.
+You can build the Docker image with `docker build . -t licensefinder/license_finder`, then use the `dlf` script to run the tests in it.
 There are 2 sets of tests to run in order to confirm that License Finder is working as intended:
 
 ```
@@ -24,8 +24,7 @@ will use the gem version installed inside the docker image.
 
 ## Useful Tips
 
-To build the docker image simply call `docker build .` or explicitly pass the `Dockerfile`. Prebuilt versions of the
-dockerfile can also be found on [Dockerhub](https://hub.docker.com/r/licensefinder/license_finder/tags/).
+The images on [Dockerhub](https://hub.docker.com/r/licensefinder/license_finder/tags/) contain the upstream version, not this fork.
 
 To launch the docker image and interact with it via bash:
 ```
@@ -85,7 +84,7 @@ To successfully run the test suite, you will need the following installed:
 - Pip (requires python)
 - Rebar (requires erlang)
 - GoDep, GoWorkspace, govendor, Glide, Dep, and Gvt (requires golang)
-- CocoaPods (requires ruby)
+- CocoaPods (requires ruby; only for the iOS feature tests on macOS). Run `gem install cocoapods`. It isn't in the bundle because it needs a vulnerable version of `activesupport`
 - Bundler (requires ruby)
 - Carthage (requires homebrew)
 - Mix (requires Elixir)
@@ -94,7 +93,7 @@ To successfully run the test suite, you will need the following installed:
 - dotnet
 - Conda (requires python)
 
-The [LicenseFinder docker image](https://hub.docker.com/r/licensefinder/license_finder/) already contains these dependencies.
+The Docker image built from this repository already contains these dependencies.
 
 If you run `rake check_dependencies`, you'll see exactly which package managers you're missing.
 

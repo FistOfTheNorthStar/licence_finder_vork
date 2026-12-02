@@ -484,7 +484,10 @@ module LicenseFinder
       end
 
       def install
-        shell_out('pod install')
+        # CocoaPods isn't in this project's bundle
+        ::Bundler.with_unbundled_env do
+          shell_out('pod install')
+        end
       end
     end
 
@@ -621,7 +624,7 @@ module LicenseFinder
 
       def install
         ::Bundler.with_original_env do
-          shell_out('bundle install --path="vendor/bundle"')
+          shell_out('bundle config set --local path vendor/bundle && bundle install')
         end
       end
 

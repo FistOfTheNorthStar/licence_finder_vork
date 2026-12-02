@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
+require 'nokogiri'
+
 module LicenseFinder
   describe JunitReport do
     let(:dep1) do
@@ -88,7 +90,7 @@ stderr
     subject { described_class.new([dep1, dep2, dep3], {}) }
 
     it 'should generate the correct xml report with name, version and license' do
-      Time.stub(:now).and_return(Time.mktime(2020, 10, 7, 23, 8, 58.874569))
+      allow(Time).to receive(:now).and_return(Time.utc(2020, 10, 7, 23, 8, 58.874569))
       expect(subject.to_s.gsub(/\s+\n/, "\n")).to eq(expected_report.gsub(/\s+\n/, "\n"))
     end
 

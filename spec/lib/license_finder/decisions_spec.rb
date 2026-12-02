@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require 'spec_helper'
-require 'ostruct'
 
 module LicenseFinder
   describe Decisions do
@@ -419,7 +418,7 @@ module LicenseFinder
       end
 
       it 'inheritates rules from gem decision file' do
-        gem_spec = OpenStruct.new(gem_dir: 'gem-name')
+        gem_spec = instance_double(Gem::Specification, gem_dir: 'gem-name')
         allow(Gem::Specification).to receive(:find_by_name).with('gem-name').and_return(gem_spec)
         allow_any_instance_of(Pathname).to receive(:read).and_return(yml)
 
@@ -445,6 +444,14 @@ module LicenseFinder
 
         decisions = subject.inherit_from({ 'url' => 'https://example.com/config/inherit.yml', 'authorization' => 'Bearer $TOKEN_ENV' })
         expect(decisions).to be_permitted(License.find_by_name('MIT'))
+      end
+
+      it 'names the env variable if the token for a private remote decision file is not set' do
+        allow(ENV).to receive(:[])
+        allow(ENV).to receive(:[]).with('TOKEN_ENV').and_return(nil)
+
+        expect { subject.inherit_from({ 'url' => 'https://example.com/config/inherit.yml', 'authorization' => 'Bearer $TOKEN_ENV' }) }
+          .to raise_error(/'TOKEN_ENV'.*is not set/)
       end
 
       context 'when decision file contains whitelist' do

@@ -34,14 +34,16 @@ module LicenseFinder
       context 'with ignored groups' do
         subject { Bundler.new(ignored_groups: Set.new(%w[dev test]), project_path: Pathname.new('.'), definition: definition) }
         it 'returns the correct prepare method' do
-          expect(subject.prepare_command).to eq('bundle install --without dev test --path lf-bundler-gems-some-path')
+          expect(subject.prepare_command).to eq('bundle config set --local path lf-bundler-gems-some-path && ' \
+                                               'bundle config set --local without dev:test && ' \
+                                               'bundle install')
         end
       end
 
       context 'without ignored groups' do
         subject { Bundler.new(ignored_groups: Set.new, project_path: Pathname.new('.'), definition: definition) }
         it 'returns the correct prepare method' do
-          expect(subject.prepare_command).to eq('bundle install  --path lf-bundler-gems-some-path')
+          expect(subject.prepare_command).to eq('bundle config set --local path lf-bundler-gems-some-path && bundle install')
         end
       end
     end
