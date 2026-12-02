@@ -4,7 +4,7 @@ version = File.read(File.expand_path('VERSION', __dir__)).strip
 
 Gem::Specification.new do |s|
   s.required_ruby_version = '>= 3.3.14'
-  s.name        = 'license_finder'
+  s.name        = 'license_finder_vork'
   s.version     = version
 
   s.authors = [
@@ -32,7 +32,12 @@ Gem::Specification.new do |s|
 
   s.email       = ['labs-commoncode@pivotal.io']
   s.homepage    = 'https://github.com/FistOfTheNorthStar/licence_finder_vork'
-  s.summary     = "Audit the OSS licenses of your application's dependencies."
+  s.summary     = "Maintained fork of license_finder. Audit the OSS licenses of your application's dependencies."
+  s.metadata    = {
+    'source_code_uri' => 'https://github.com/FistOfTheNorthStar/licence_finder_vork',
+    'changelog_uri' => 'https://github.com/FistOfTheNorthStar/licence_finder_vork/blob/master/CHANGELOG.md',
+    'bug_tracker_uri' => 'https://github.com/FistOfTheNorthStar/licence_finder_vork/issues'
+  }
 
   s.description = <<-DESCRIPTION
     LicenseFinder works with your package managers to find
