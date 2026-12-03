@@ -12,6 +12,7 @@
 * Fix a JUnit report spec that failed outside UTC, and specs that failed with rspec-its 2 or Ruby 4.0
 
 ### Changed
+* Publish the gem as `license_finder_vork`. The `license_finder` command and `require 'license_finder'` don't change
 * Require Ruby 3.3.14 or newer
 * Update development dependencies
 * Use this fork's repository in the CI pipelines, and set the Docker repository with `license-finder-docker-repository`

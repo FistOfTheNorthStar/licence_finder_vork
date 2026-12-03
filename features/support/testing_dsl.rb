@@ -586,7 +586,7 @@ module LicenseFinder
     class BundlerProject < Project
       def add_dep
         add_to_gemfile("source 'https://rubygems.org'")
-        add_to_gemfile("gem 'license_finder', path: #{Paths.root.to_s.inspect}")
+        add_to_gemfile("gem 'license_finder_vork', path: #{Paths.root.to_s.inspect}")
       end
 
       def install
@@ -642,7 +642,7 @@ module LicenseFinder
     class GitBundlerProject < Project
       def add_dep
         add_to_gemfile("source 'https://rubygems.org'")
-        add_to_gemfile("gem 'license_finder', git: #{Paths.root.to_s.inspect}")
+        add_to_gemfile("gem 'license_finder_vork', git: #{Paths.root.to_s.inspect}")
       end
 
       def install

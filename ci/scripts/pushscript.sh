@@ -4,7 +4,7 @@ chmod 0600 ~/.local/share/gem/credentials
 
 build_version="$(cat semver-version/version)"
 cd lf-git
-built_gem="pkg/license_finder-$build_version.gem"
+built_gem="pkg/license_finder_vork-$build_version.gem"
 
 git config --global user.email $GIT_EMAIL
 git config --global user.name $GIT_USERNAME
@@ -20,8 +20,8 @@ echo "$GIT_PRIVATE_KEY" > ~/.ssh/id_rsa
 chmod 600 ~/.ssh/id_rsa
 ssh-add -k ~/.ssh/id_rsa
 
-if [ -z "$(gem fetch license_finder -v $build_version 2>&1 | grep ERROR)" ]; then
-  echo "LicenseFinder-$build_version already exists on Rubygems"
+if [ -z "$(gem fetch license_finder_vork -v $build_version 2>&1 | grep ERROR)" ]; then
+  echo "license_finder_vork-$build_version already exists on Rubygems"
 else
   rake release
 fi

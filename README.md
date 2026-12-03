@@ -8,6 +8,7 @@ against a user-defined list of permitted licenses,
 and give you an actionable exception report.
 
 * code: https://github.com/FistOfTheNorthStar/licence_finder_vork (fork of https://github.com/pivotal/LicenseFinder)
+* gem: `license_finder_vork`, a maintained replacement for the upstream `license_finder` gem
 * docker: build the image from this repository (see [Docker](#docker))
   * the docker image contains all the package managers needed to run `license_finder`
 * support:
@@ -76,21 +77,24 @@ The easiest way to use `license_finder` directly is to install it as a command
 line tool, like brew, awk, gem or bundler:
 
 ```sh
-$ git clone --branch v8.0.0 https://github.com/FistOfTheNorthStar/licence_finder_vork.git
-$ cd licence_finder_vork
-$ gem build license_finder.gemspec
-$ gem install ./license_finder-8.0.0.gem
+$ gem install license_finder_vork
 ```
 
-This fork isn't published to RubyGems. `gem install license_finder` installs
-the upstream gem, which doesn't include this fork's security fixes.
+This fork is published to RubyGems as `license_finder_vork`. It installs the
+same `license_finder` command, and you load it with `require 'license_finder'`.
+`gem install license_finder` installs the unmaintained upstream gem, which
+doesn't include this fork's security fixes. Uninstall it first with
+`gem uninstall license_finder`, because both gems install a `license_finder`
+command.
 
 Though it's less preferable, if you are using bundler in a Ruby
-project, you can add `license_finder` to your Gemfile:
+project, you can add `license_finder_vork` to your Gemfile:
 
 ```ruby
-gem 'license_finder', git: 'https://github.com/FistOfTheNorthStar/licence_finder_vork.git', tag: 'v8.0.0', group: :development
+gem 'license_finder_vork', group: :development
 ```
+
+If your Gemfile includes `license_finder`, replace it with `license_finder_vork`.
 
 This approach helps you remember to install `license_finder`, but can
 pull in unwanted dependencies, including `bundler`. To mitigate this
