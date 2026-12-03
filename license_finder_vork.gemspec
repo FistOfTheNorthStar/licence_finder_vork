@@ -52,7 +52,7 @@ Gem::Specification.new do |s|
   s.add_dependency 'csv', '~> 3.2'
   s.add_dependency 'logger', '~> 1.6'
   s.add_dependency 'rexml', '~> 3.4', '>= 3.4.2'
-  s.add_dependency 'rubyzip', '~> 3.4'
+  s.add_dependency 'rubyzip', '~> 3.7', '>= 3.7.1'
   s.add_dependency 'thor', '~> 1.2'
   s.add_dependency 'with_env', '1.1.0'
   s.add_dependency 'xml-simple', '~> 1.1.9'
