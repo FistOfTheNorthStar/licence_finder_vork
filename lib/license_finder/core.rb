@@ -33,6 +33,7 @@ module LicenseFinder
     def initialize(configuration)
       @printer = Printer.new
       @logger = Logger.new(configuration.logger_mode)
+      SharedHelpers::Cmd.logger = @logger
       @config = configuration
       @scanner = Scanner.new(options)
     end

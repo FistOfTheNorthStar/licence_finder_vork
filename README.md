@@ -130,7 +130,12 @@ If you'd like to see debugging output, use the `--debug`
 option. `license_finder` will then output info about packages, their
 dependencies, and where and how each license was discovered. This can
 be useful when you need to track down an unexpected package or
-license.
+license. It also shows each command `license_finder` runs.
+
+A command `license_finder` runs, such as `yarn licenses list` or a prepare
+command, is stopped if it takes longer than 30 minutes, and `license_finder`
+fails with the name of that command. Set `LICENSE_FINDER_COMMAND_TIMEOUT` to
+another number of seconds to change the limit, or to `0` to disable it.
 
 If you do not want to manually run an individual package manager's prepare
 command (ex: `bundle install`, `npm install`, etc) to ensure your project
